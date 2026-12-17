@@ -1,0 +1,252 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>求职工作台</title>
+<style>
+@font-face{font-family:Nunito;src:url('/nunito.woff2') format('woff2');font-weight:200 1000;font-display:swap}
+*{box-sizing:border-box;font-variant-numeric:tabular-nums}
+:root{--green:#007562;--sub:#64676b;--gray:#f2f2f3;--line:#10101012;scroll-padding-top:16px}
+body{background:#f6f6f7;color:#202123;font:500 15px/1.55 Nunito,"MiSans","PingFang SC","Microsoft YaHei UI",sans-serif;margin:0}
+main{max-width:992px;margin:auto;padding:32px}
+header,.row,nav,#resumes,#bossSearch{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+header,.section-head,.delivery-row .row:last-child{justify-content:space-between}
+.brand{font-size:23px;font-weight:900;letter-spacing:-.8px}
+small,.muted,time{font-size:13px;color:var(--sub)}
+h1,h2,h3,p{margin:0}
+h2{font-size:18px}h3{font-size:16px}
+section,article,dialog,#my-resumes{background:white;border:0;border-radius:16px;padding:24px;margin:16px 0;overflow-wrap:anywhere}
+dialog{width:min(560px,96vw);margin:auto;max-height:92dvh;overflow:auto;color:inherit}
+dialog::backdrop{background:#14171850}
+input,button,textarea,select{font:inherit;color:inherit;background:var(--gray);border:0;border-radius:9px;max-width:100%;padding:8px 16px;min-height:44px}
+button{font-weight:700;color:white;background:var(--green);cursor:pointer}
+button.alt,.tag{background:var(--gray);color:#343537}
+button:disabled{opacity:.5}
+label,textarea,label input{width:100%;display:block}
+label{margin:16px 0;font-size:14px}
+label input,textarea{margin-top:8px}
+textarea{min-height:104px;resize:vertical}
+a{color:var(--green);text-decoration:none}
+#login{max-width:424px;margin:12vh auto}
+#login button{width:100%;margin-top:8px}
+nav{margin-top:16px}
+.shortcuts{display:grid;grid-template-columns:repeat(3,1fr);gap:0;background:#ebebed;border-radius:12px;padding:4px}
+.shortcuts a{text-align:center;color:#5a5b5f;font-size:14px;line-height:40px;border-radius:9px;font-weight:650}
+.shortcuts a.active{background:white;color:var(--green)}
+#deliveryRefresh{background:none;color:var(--green);padding:8px;display:flex;align-items:center;gap:8px;-webkit-tap-highlight-color:transparent}
+#deliveryRefresh:disabled svg{animation:spin 1s infinite linear}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){#deliveryRefresh:disabled svg{animation:none}}
+.delivery-metrics,#stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;font-size:13px;color:var(--sub);margin:16px 0}
+.delivery-metrics strong,#stats strong{display:block;font:700 26px/1.5 Consolas,monospace;color:#202123}
+.delivery-metrics div:nth-child(2) strong{color:var(--green)}
+summary{cursor:pointer;font-size:14px;font-weight:650;padding:8px 0}
+#deliveryAnalysis{padding:4px 16px;background:#f7f7f8;border-radius:10px;margin:16px 0 8px}
+.delivery-breakdown,#bossDialog .pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.delivery-breakdown{padding:8px 0 16px}
+.delivery-breakdown h3{font-size:13px;color:var(--sub);font-weight:550}
+#deliveryDays{display:flex;align-items:end;gap:8px;height:118px}
+#deliveryDays div{display:flex;flex-direction:column;justify-content:end;align-items:center;flex:1;gap:4px;font:13px Consolas,monospace}
+#deliveryDays i{background:#b2d4cc;border-radius:4px 4px 0 0;width:16px;min-height:2px}
+#deliveryDays div:last-child i{background:var(--green)}
+#deliveryDays span{color:var(--sub);font-size:12px}
+#deliveryRoles p{display:flex;justify-content:space-between;font-size:14px;padding:4px 0}
+.delivery-row{border-radius:0;margin:0;padding:16px 0}
+.delivery-row+.delivery-row{border-top:1px solid var(--line)}
+.delivery-row:last-child{padding-bottom:0}
+.delivery-row h3{flex:1;min-width:0}
+.delivery-row p{color:var(--sub);font-size:14px;margin:4px 0 8px}
+.delivery-row b{font-size:13px;font-weight:600}
+.delivery-row time{font:13px Consolas,monospace}
+.badge{font-size:12px;color:var(--green);background:#e9f4f0;padding:4px 8px;border-radius:6px}
+#my-resumes{padding-block:12px}
+#resumes,#bossSearch,.hint,.version,article .row:not(.section-head){margin-top:8px}
+.hint,#bossNote{font-size:14px;color:var(--sub)}
+.version{background:#f6f6f7;padding:16px;border-radius:10px}
+.version strong{margin-right:auto}
+pre{font:inherit;white-space:pre-wrap;overflow-wrap:anywhere}
+#boss h2{margin-right:auto}
+#bossSearch input,#q{flex:1;min-width:128px}
+#bossTags button,.version button{font-size:14px}
+#bossResult{white-space:pre-line}
+.error{color:#934d23}
+:focus-visible{outline:2px solid var(--green);outline-offset:2px}
+@media(max-width:600px){
+ main{padding:16px}
+ section,article,dialog,#my-resumes{padding:16px}
+ #my-resumes{padding-block:8px}
+ input,button,select,textarea{font-size:16px;padding-inline:12px}
+ .delivery-breakdown,#bossDialog .pair{grid-template-columns:1fr;gap:8px}
+ #bossDialog label{margin:8px 0}
+ #jobs input{flex:1 1 100%}
+ .delivery-metrics span{font-size:12px}
+ #deliveryAnalysis{padding-inline:8px}
+ #deliveryDays{gap:4px}
+ #deliveryDays span{font-size:11px}
+}
+</style><main><header><div class="row brand"><svg width="32" height="32" viewBox="0 0 32 32" fill="none"><rect width="32" height="32" fill="#007562" rx="9"/><path d="M8 18v2a4 4 0 0 0 8 0V9m-5 0h11m0 5v8" stroke="white" stroke-linecap="round" stroke-width="2.5"/></svg>JobDesk</div><div class="row"><small id="model"></small><button hidden class="alt" id="logout">退出</button></div></header>
+<section id="login"><form id="auth"><h2>登录测试工作台</h2><label>账号<input id="account" required autocomplete="username" autocapitalize="none" spellcheck="false"></label><label>个人登录码<input type="password" required id="key" autocomplete="current-password" autocapitalize="none" spellcheck="false"></label><button>进入工作台</button></form></section>
+<div hidden id="desk">
+<nav class="shortcuts" aria-label="工作台导航"><a href="#delivery">投递记录</a><a href="#jobs">岗位跟进</a><a href="#my-resumes">我的简历</a></nav>
+<section id="delivery" aria-labelledby="delivery-title">
+<div class="row section-head"><h2 id="delivery-title">投递记录</h2><button class="alt" id="deliveryRefresh"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6"><path d="M20 11a8 8 0 1 0-2 7M20 5v6h-6"/></svg>刷新</button></div>
+<div class="delivery-metrics" id="deliveryCounts"></div>
+<p class="muted" id="deliveryMessage" role="status"></p>
+<details id="deliveryAnalysis" open><summary>近 7 天投递趋势</summary>
+<div class="delivery-breakdown"><div><h3>已投递岗位 · 北京时间</h3><div id="deliveryDays"></div></div>
+<details><summary>岗位方向 · 按标题估算</summary><div id="deliveryRoles"></div></details></div></details>
+<div id="deliveryRecent" class="delivery-recent"></div>
+</section>
+<details id="my-resumes"><summary>我的简历</summary><div id="resumes"></div></details><section id="stats"></section><nav id="jobs" aria-label="岗位操作"><button onclick="edit('new')">录入岗位</button><button class="alt" onclick="edit('profile')">资料与筛选</button><select id="filter" aria-label="按阶段筛选" onchange="render()"></select><input id="q" aria-label="搜索岗位" type="search" placeholder="搜索公司、岗位、城市" oninput="render()"></nav>
+<section id="boss">
+<div class="row"><h2>BOSS 直聘</h2><a target="_blank" rel="noopener noreferrer" href="https://www.zhipin.com/">官网登录</a></div>
+<form id="bossSearch" action="https://www.zhipin.com/web/geek/job" method="get" target="_blank" rel="noopener noreferrer">
+<input name="query" maxlength="80" required aria-label="BOSS 直聘搜索关键词" placeholder="输入职位，例如 AI 应用工程师"><button>去官网搜索</button>
+</form>
+<div class="row" id="bossTags"><button class="tag">AI 应用工程师</button><button class="tag">Linux 运维工程师</button><button class="tag">软件测试工程师</button></div>
+<p class="hint">可手动保存职位，方便后续更新面试和回复进度。</p>
+<div class="row"><button id="bossNew">保存 BOSS 职位</button><button class="alt" id="bossDemo">用示例试匹配</button><button class="alt" id="bossOnly">只看 BOSS</button></div>
+</section>
+<dialog id="bossDialog"><form id="bossEntry">
+<div class="row"><h2>记录 BOSS 职位</h2><button type="button" class="alt" style="margin-left:auto" id="bossClose">关闭</button></div>
+<small id="bossNote">匹配使用工作台规则，不会自动打开链接或发送简历。</small>
+<label>职位详情链接（可选）<input name="link" type="url" autocomplete="off" placeholder="https://www.zhipin.com/job_detail/…html"></label>
+<div class="pair"><label>岗位名称<input name="title" required maxlength="120"></label><label>公司（保存时必填）<input name="company" maxlength="120"></label>
+<label>城市<input name="city" maxlength="60"></label><label>月薪<input name="salary" placeholder="如 10-15K" maxlength="50"></label></div>
+<label>岗位要点<textarea name="jd" maxlength="5000" placeholder="概括核心职责和要求，不填联系方式或聊天记录"></textarea></label>
+<div id="bossResult" role="status"></div>
+<div class="row"><button class="alt" type="submit" value="preview">先看匹配</button><button type="submit" id="bossSave" value="save">保存到工作台</button></div>
+</form></dialog>
+<p><small>按技能覆盖率排序，命中排除条件的岗位排在末尾。</small></p><div id="list"></div></div><dialog id="dlg"></dialog></main>
+<script>
+const $=s=>document.getElementById(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';')
+function chooseTab(){
+ document.querySelectorAll('.shortcuts a').forEach(a=>a.classList.toggle('active',a.hash===(location.hash||'#delivery')))
+}
+window.addEventListener('hashchange',chooseTab);chooseTab()
+let data,token=''
+async function api(path,obj={}){
+let r=await fetch('/'+path,{method:'POST',headers:{'X-Session':token,'Content-Type':'application/json'},body:JSON.stringify(obj)})
+let v=await r.json();if(r.status===403&&token){token='';location.reload()}if(!r.ok)throw Error(v.error);return v}
+async function load(){data=await api('state');$('desk').hidden=false;$('logout').hidden=false;$('login').hidden=true;$('model').textContent=data.account
+$('resumes').replaceChildren(...(data.resumes||[]).map(name=>{
+const b=document.createElement('button');b.className='alt';b.textContent=name
+b.onclick=()=>downloadResume(name);return b}))
+if(!$('filter').length)$('filter').innerHTML=['全部阶段',...data.stages].map(x=>'<option>'+x+'</option>').join('')
+renderDelivery();render()}
+async function downloadResume(name){try{
+const r=await api('resume',{name}),a=document.createElement('a')
+a.href=URL.createObjectURL(new Blob([Uint8Array.from(atob(r.content),c=>c.charCodeAt(0))],{type:'application/octet-stream'}))
+a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000)
+ }catch(e){alert(e.message)}}
+function resumePanel(j){
+const v=data.versions[j.choice.key],manual=j.resume_override||''
+const opts=Object.entries(data.versions).map(([k,t])=>'<option value="'+esc(k)+'" '+(manual===k?'selected':'')+'>'+esc(t.label)+'</option>').join('')
+const links=v?Object.keys(v.files).map(ext=>'<button class="alt" onclick="downloadForJob('+j.id+',&quot;'+esc(ext)+'&quot;)">下载 '+(ext==='docx'?'Word':'PDF')+'</button>').join(''):''
+return '<div class="version'+(v?'':' pending')+'"><div class="row"><strong>'+(v?(manual?'已指定 · ':'自动匹配 · ')+esc(v.label):'待选简历')+'</strong>'+links+'<select aria-label="选择简历版本" onchange="changeVersion('+j.id+',this)"><option value="">自动匹配</option>'+(manual&&!v?'<option selected disabled>版本不可用</option>':'')+opts+'</select></div><small>'+esc(j.choice.reason)+'</small></div>'
+}
+function downloadForJob(id,ext){
+const j=data.jobs.find(x=>x.id===id)
+return downloadResume(data.versions[j.choice.key].files[ext])
+}
+async function changeVersion(id,select){
+select.disabled=true
+try{await api('choose',{id,key:select.value});await load()}
+catch(e){alert(e.message);render()}
+}
+$('auth').onsubmit=async e=>{
+  e.preventDefault()
+  const button=e.target.querySelector('button')
+  button.disabled=true
+  try{
+    token=(await api('login',{name:$('account').value.trim(),access:$('key').value.trim()})).session
+    await load()
+  }catch(e){alert(e.message)}finally{$('key').value='';button.disabled=false}
+}
+$('logout').onclick=async()=>{ $('desk').hidden=true;try{await api('logout')}finally{token='';location.reload()} }
+window.addEventListener('pageshow',e=>{if(e.persisted)location.reload()})
+let bossOnly=false
+const entry=$('bossEntry'),result=$('bossResult')
+$('bossTags').onclick=e=>{
+  if(e.target.tagName==='BUTTON'){
+    $('bossSearch').elements.query.value=e.target.textContent
+    $('bossSearch').requestSubmit()
+  }
+}
+function openBoss(demo){
+  entry.reset();result.textContent=''
+  $('bossSave').hidden=demo
+  $('bossNote').textContent=demo?'虚构示例 · 仅用于试匹配，不写入岗位库。':'匹配使用工作台规则，不会自动打开链接或发送简历。'
+  $('bossDialog').showModal()
+  if(demo){
+    entry.elements.title.value='AI 产品测试工程师'
+    entry.elements.jd.value='负责接口测试、测试用例设计、缺陷跟踪与回归测试，熟悉 Python 和 Linux。'
+    entry.requestSubmit()
+  }
+}
+$('bossNew').onclick=()=>openBoss(false)
+$('bossDemo').onclick=()=>openBoss(true)
+$('bossClose').onclick=()=>$('bossDialog').close()
+$('bossOnly').onclick=()=>{bossOnly=!bossOnly;$('bossOnly').textContent=bossOnly?'显示所有来源':'只看 BOSS';render()}
+let previewId=0
+entry.oninput=()=>{++previewId;result.textContent=''}
+entry.onsubmit=async e=>{
+  e.preventDefault()
+  const save=e.submitter?.value==='save'&&!$('bossSave').hidden,seq=++previewId
+  const fields=Object.fromEntries(new FormData(entry))
+  fields.link=fields.link.trim().split(/[?#]/)[0]
+  result.className='';result.textContent='处理中…'
+  $('bossSave').disabled=true
+  try{
+    const j=await api(save?'boss-save':'boss-preview',fields)
+    if(save){
+      $('bossDialog').close();$('filter').selectedIndex=0;$('q').value=''
+      await load()
+      const card=$('job-'+j.id)
+      if(card){card.classList.add('focusJob');card.scrollIntoView({block:'center'})}
+    }else if(seq===previewId){
+      const version=data.versions[j.choice.key]?.label
+      result.textContent=[version?'推荐简历 · '+version:'待手动选择',j.choice.reason,j.reason?'筛选提醒 · '+j.reason:'',j.info].filter(Boolean).join('\n')
+    }
+  }catch(err){result.className='error';result.textContent=err.message;if(!$('bossDialog').open)alert(err.message)}
+  finally{$('bossSave').disabled=false}
+}
+function bossBack(j){
+  if(!/^[a-zA-Z0-9_~-]{1,160}$/.test(j.boss_id||''))return ''
+  return '<a class="bossBack" target="_blank" rel="noopener noreferrer" href="https://www.zhipin.com/job_detail/'+j.boss_id+'.html">返回 BOSS 职位</a>'
+}
+const deliveryDate = new Intl.DateTimeFormat('zh-CN',{
+  timeZone:'Asia/Shanghai',month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit',hour12:false
+})
+function renderDelivery(){
+  const result=data.delivery
+  $('deliveryCounts').innerHTML=Object.entries({'已投递':result.counts['已投递'],'已回复':result.recent.filter(j=>j.reply==='已回复').length,'待核实':result.counts['待核实'],'投递失败':result.counts['投递失败']}).map(([status,count])=>
+    '<div><span>'+esc(status)+'</span><strong>'+esc(count)+'</strong></div>').join('')
+  $('deliveryMessage').textContent=result.recent.length?'共 '+result.recent.length+' 个岗位 · 其中 '+result.recent.filter(j=>j.reply==='已回复').length+' 个已回复 · 模拟记录':'暂无本机同步记录'
+  $('deliveryAnalysis').hidden=!result.recent.length
+  const entries=(rows,label)=>rows.map(entry=>
+    '<p><span>'+esc(entry[label])+'</span><b>'+esc(entry.count)+'</b></p>').join('')
+  const max=Math.max(1,...result.days.map(d=>d.count))
+  $('deliveryDays').innerHTML=result.days.map(d=>'<div><b>'+Number(d.count)+'</b><i style="height:'+Math.round(64*d.count/max)+'px"></i><span>'+esc(d.date.slice(5).replace('-','/'))+'</span></div>').join('')
+  $('deliveryRoles').innerHTML=entries(result.roles,'name')
+  $('deliveryRecent').innerHTML=result.recent.map(item=>{
+    const link=/^a\d{2}$/.test(item.job_ref)?'':bossBack({boss_id:item.job_ref})
+    const time=deliveryDate.format(new Date(item.at))
+    return `<article class="delivery-row"><div class="row section-head"><h3>${esc(item.title)}</h3><span class="badge">${esc(item.status)}</span></div>
+      <p>${[item.company,item.city,item.salary].filter(Boolean).map(esc).join(' · ')}</p>
+      
+      <div class="row"><b title="${esc(item.reply_at)}">${esc(item.reply)}</b><time datetime="${esc(item.at)}">${esc(time)}</time>${link}</div></article>`
+  }).join('')
+}
+$('deliveryRefresh').onclick=async event=>{
+  const button=event.currentTarget
+  button.disabled=true
+  try{await load()}catch(error){$('deliveryMessage').textContent=error.message}
+  finally{button.disabled=false}
+}
+function render(){
+let a=data.jobs;$('stats').innerHTML=['全部岗位','待审核','已约面','Offer'].map((t,i)=>'<div>'+t+'<strong>'+(i?a.filter(j=>j.status===t).length:a.length)+'</strong></div>').join('')
+$('list').innerHTML=a.filter(j=>(!bossOnly||j.platform==="BOSS直聘")&&(!$('filter').selectedIndex||j.status===$('filter').value)&&[j.title,j.company,j.city].join(' ').toLowerCase().includes($('q').value.toLowerCase())).sort((a,b)=>Number(!!a.reason)-Number(!!b.reason)||b.score-a.score).map(j=>`<article id="job-${j.id}"><small>${esc(j.platform)}　${esc(j.date)}　${esc(j.status)}　${esc(j.interview.replace('T',' '))}</small><h2>${esc(j.title)}　${esc(j.salary)}</h2><p>${esc(j.company)}　${esc(j.city)}　${esc(j.ref)}</p><b>${esc(j.reason|| (j.score==null?'待评分':j.score+'% 技能覆盖'))}</b>　${esc(j.info)}<details><summary>查看岗位说明</summary><pre>${esc(j.jd)}</pre></details>${resumePanel(j)}<div class="row">${bossBack(j)}<button class="alt" onclick="edit('update',${j.id})">更新进度</button><button ${j.choice.key&&data.model?"":"disabled"} onclick="edit('draft',${j.id})">起草沟通内容</button></div></article>`).join('')||'<section><h2>暂无符合条件的岗位</h2>先在「资料与筛选」保存真实经历和偏好，再录入职位。如果已有记录，请检查筛选条件。</section>'}
+function edit(type,id){
+let j=id?data.jobs.find(x=>x.id===id):data.p,d=$('dlg')
+function field(k,t,m=false){return '<label>'+t+(m?'<textarea name="'+k+'">'+esc(j[k])+'</textarea>':'<input name="'+k+'" value="'+esc(j[k])+'">')+'</label>'}
+let forms={profile:['资料与筛选','多个词用逗号分隔。只填写可以公开的事实。',field('facts','真实经历与项目（通用经历放在开头，请保留运维方向、测试方向、AI工程方向三个标题及冒号。草稿最多取 650 字）',true)+field('skills','技能关键词')+field('target','目标岗位标题关键词')+field('cities','接受的城市')+field('pay','最低月薪（千元）')+field('black','排除企业')+field('exclude','排除标题或企业关键词')+'<label><input style="display:inline;width:auto" name="outsourcing" type="checkbox" value="1" '+(j.outsourcing==='1'?'checked':'')+'> 排除疑似外包</label>'],new:['录入岗位','请仅录入允许使用的资料。',field('company','公司 *')+field('title','岗位 *')+field('city','城市')+field('salary','月薪，例如 10-15K')+field('platform','来源')+field('ref','职位编号（可选）')+field('jd','岗位说明',true)],update:['更新进度','仅检查工作台已登记的面试，未同步外部日历。','<select name="status">'+data.stages.map(x=>'<option '+(x===j.status?'selected':'')+'>'+x+'</option>').join('')+'</select><label>面试时间（北京时间）<input type=datetime-local name="interview" value="'+esc(j.interview)+'"></label>'],draft:['沟通草稿','生成时会将所选方向和通用经历、岗位名称、岗位要求和下方脱敏会话发送至 DeepSeek 官方 API，按量计费。留空生成开场白。请核对事实，草稿不会自动发送。',field('msg','脱敏会话（工作台不保存）',true)]}
+let [title,tip,body]=forms[type];if(type==='draft')title+=' · '+esc(data.versions[j.choice.key].label);d.innerHTML='<form><h2>'+title+'</h2><small>'+tip+'</small>'+body+'<div class="row"><button>'+(type==='draft'?'用 DeepSeek 生成':'保存')+'</button><button type="button" class="alt" onclick="this.closest(\'dialog\').close()">关闭</button></div><pre></pre></form>'
+let f=d.querySelector('form'),b=f.querySelector('button'),o=f.querySelector('pre');f.onsubmit=async e=>{e.preventDefault();b.disabled=true;o.textContent='处理中…';try{let v=await api(type,{id,version:type==='draft'?j.choice.key:undefined,...Object.fromEntries(new FormData(f))});if(type==='draft')o.textContent=v.draft;else{d.close();await load()}}catch(e){o.textContent=e.message}finally{b.disabled=false}};d.showModal()}
+</script></html>

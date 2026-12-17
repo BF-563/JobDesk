@@ -1,0 +1,36 @@
+# Runtime and local records
+state/
+profiles/
+chrome/
+browser-data/
+*.db*
+*.sqlite*
+*.mock
+*.dat
+*.log
+.env*
+*.pem
+*.key
+sync.json
+access
+sync-access
+*.pdf
+*.docx
+*.jpg
+*.jpeg
+*.png
+!docs/*.png
+
+# Binaries and downloaded dependencies
+.build/
+node_modules/
+__pycache__/
+*.pyc
+runtime/
+*.exe
+*.dll
+*.zip
+WebView2-*.txt
+.vs/
+.vscode/
+Thumbs.db
